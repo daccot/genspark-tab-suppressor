@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genspark Tab Suppressor</title>
+    <style>
+      body {
+        margin: 0;
+        min-width: 360px;
+        background: #f5f7fb;
+        color: #172033;
+        font: 14px/1.5 "Segoe UI", "Yu Gothic UI", sans-serif;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      h1, h2, p {
+        margin: 0;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #d9e1ef;
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 12px;
+      }
+
+      .status-row,
+      .button-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .status-badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      button, a {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      button {
+        background: #1d4ed8;
+        color: #ffffff;
+      }
+
+      button.secondary,
+      a.secondary {
+        background: #e2e8f0;
+        color: #172033;
+        text-decoration: none;
+      }
+
+      ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .muted {
+        color: #5b677d;
+      }
+
+      .log-item {
+        margin-bottom: 10px;
+      }
+
+      .empty {
+        color: #5b677d;
+        margin-top: 10px;
+      }
+
+      .brand-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        flex: 0 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <div class="status-row">
+          <div class="brand-row">
+            <img src="icon48.png" alt="Genspark Tab Suppressor" class="brand-icon">
+            <div>
+              <h1>Genspark Tab Suppressor</h1>
+              <p class="muted">既存の Genspark タブへ集約します。</p>
+            </div>
+          </div>
+          <span id="pause-status" class="status-badge">稼働中</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>現在の設定</h2>
+        <ul id="settings-summary"></ul>
+      </section>
+
+      <section class="card">
+        <h2>メインタブ</h2>
+        <p id="main-tab-status" class="muted">未設定です。</p>
+        <div class="button-row" style="margin-top: 10px;">
+          <button id="set-main-tab-button" type="button">現在タブをメインに設定</button>
+          <button id="clear-main-tab-button" type="button" class="secondary">解除</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>一時停止</h2>
+        <p class="muted">10 分間だけ抑制を停止します。</p>
+        <div class="button-row" style="margin-top: 10px;">
+          <button id="pause-button" type="button">10分停止</button>
+          <a href="options.html" target="_blank" class="secondary">設定を開く</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>一時ホワイトリスト</h2>
+        <p id="temporary-whitelist-status" class="muted">有効な一時許可はありません。</p>
+        <div class="button-row" style="margin-top: 10px;">
+          <button id="temp-whitelist-button" type="button">現在URLを30分だけ許可</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>直近の抑制ログ</h2>
+        <div id="recent-logs"></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

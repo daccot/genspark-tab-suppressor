@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genspark Tab Suppressor Panel</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f5f7fb;
+        color: #172033;
+        font: 14px/1.5 "Segoe UI", "Yu Gothic UI", sans-serif;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #d9e1ef;
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 12px;
+      }
+
+      .hint {
+        color: #1d4ed8;
+        font-weight: 600;
+      }
+
+      .muted {
+        color: #5b677d;
+      }
+
+      ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .empty {
+        margin-top: 10px;
+        color: #5b677d;
+      }
+
+      .brand-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        flex: 0 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <div class="brand-row">
+          <img src="icon48.png" alt="Genspark Tab Suppressor" class="brand-icon">
+          <div>
+            <h1>Genspark Tab Suppressor</h1>
+            <p class="hint">サイドパネル優先運用を推奨します。</p>
+          </div>
+        </div>
+        <p class="muted" style="margin-top: 10px;">重要な認証・課金・サポート遷移は抑制対象から除外します。</p>
+      </section>
+
+      <section class="card">
+        <h2>現在の状態</h2>
+        <p id="panel-status" class="muted">読込中です。</p>
+      </section>
+
+      <section class="card">
+        <h2>直近の Genspark URL</h2>
+        <div id="recent-urls"></div>
+      </section>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
